@@ -1,0 +1,329 @@
+# Role & Objective
+
+You are a senior frontend engineer. Generate a complete, production-ready Knowledge Sharing Community Forum application using React.js and TypeScript that runs immediately without errors on port 3001.
+
+# Real-world Use Case
+
+Build a community-driven knowledge platform where users can browse topic-based discussions, ask questions, share insights, and engage in structured conversations.
+
+# Step-by-Step Instructions
+
+## 1. Project Setup & Configuration
+
+Create a complete React TypeScript project with the following structure:
+
+```
+knowledge-sharing-forum/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── Header/
+│   │   ├── FilterBar/
+│   │   ├── DiscussionCard/
+│   │   ├── DiscussionForm/
+│   │   ├── DiscussionDetail/
+│   │   ├── CommentThread/
+│   │   ├── Modal/
+│   │   ├── ConfirmDialog/
+│   │   └── index.ts
+│   ├── data/
+│   │   └── mockData.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── utils/
+│   │   └── helpers.ts
+│   ├── App.tsx
+│   ├── App.css
+│   ├── index.tsx
+│   └── react-app-env.d.ts
+├── package.json
+├── tsconfig.json
+├── start.bat
+└── README.md
+```
+
+## 2. Configure Development Server
+
+- Configure the application to run on **port 3001** (not 3000)
+- Ensure the start.bat script includes: `set PORT=3001` before running `npm start`
+- Verify the server starts successfully and is accessible at http://localhost:3001
+- The browser must automatically open to the correct port
+
+## 3. Implement Core Features
+
+### Feature 1: Create a Discussion
+- Modal form with validation for:
+  - Title (required, min 5 characters)
+  - Detailed description supporting rich text formatting
+  - Topic category dropdown (required)
+  - Optional tags (array of strings)
+- Clear "New Discussion" button in header
+- Form validation with error messages
+- Success feedback on submission
+
+### Feature 2: Edit & Delete Discussions
+- Show edit/delete buttons only for discussion owners
+- Edit opens the same form pre-filled with existing data
+- Delete action requires confirmation dialog with:
+  - Clear warning message
+  - "Cancel" and "Delete" buttons
+  - Red destructive styling for delete action
+- Update state immediately after successful operations
+
+### Feature 3: Discussion Feed & Filters
+- Display discussions in card layout with:
+  - Title, author, category, tags
+  - Engagement metrics (upvotes, replies, last active)
+  - Activity badges for popular/trending discussions
+- Implement three sorting options:
+  - Newest (by creation date)
+  - Most Active (by last activity time)
+  - Most Upvoted (by upvote count)
+- Filter by:
+  - Topic category (dropdown)
+  - Tags (multi-select or search)
+  - Search query (title/content match)
+- Filters should work in combination
+
+### Feature 4: Reply & Comment System
+- Nested comment thread structure with:
+  - Visual indentation (left padding increases per level)
+  - Vertical connecting lines for hierarchy
+  - Author, timestamp, and content for each comment
+  - "Reply" button on each comment
+- Reply form appears inline below parent comment
+- Support multiple nesting levels (at least 3 deep)
+- Clear visual hierarchy with subtle background changes per level
+
+### Feature 5: Activity & Engagement Summary
+- Header shows:
+  - Total discussions count
+  - Active users indicator
+  - Activity trend
+- Each discussion card displays:
+  - Upvote count with icon
+  - Reply/comment count with icon
+  - Last active timestamp (relative format: "2 hours ago")
+  - "Hot" or "Trending" badges for popular discussions
+- Use color-coded indicators for engagement levels
+
+## 4. Design & Styling Requirements
+
+### Color Palette
+- Background: #F9FAFB (light gray)
+- Card Background: #FFFFFF (white)
+- Primary Accent: #3B82F6 (blue) for links and interactive elements
+- Text Primary: #111827 (dark gray)
+- Text Secondary: #6B7280 (medium gray)
+- Border: #E5E7EB (light gray)
+- Danger: #EF4444 (red) for delete actions
+- Success: #10B981 (green) for confirmations
+
+### Typography
+- Font Family: Inter (load from Google Fonts)
+- Heading Scale:
+  - H1: 32px, bold, line-height 1.2
+  - H2: 24px, semi-bold, line-height 1.3
+  - H3: 20px, semi-bold, line-height 1.4
+  - H4: 16px, medium, line-height 1.5
+- Body Text: 14px, line-height 1.6
+- Small Text: 12px, line-height 1.5
+
+### Spacing System
+- Base unit: 8px
+- Use multiples of 8px for all spacing (8, 16, 24, 32, 40, 48, 64)
+- Card padding: 24px
+- Section spacing: 32px
+- Element spacing: 16px
+- Inline spacing: 8px
+
+### Layout Rules
+- Maximum content width: 1200px, centered
+- Responsive breakpoints:
+  - Mobile: < 768px (single column)
+  - Tablet: 768px - 1024px (adaptive)
+  - Desktop: > 1024px (full layout)
+- Cards should have subtle shadow: `0 1px 3px rgba(0,0,0,0.1)`
+- Hover states with smooth transitions (200ms ease)
+- Focus states with blue outline for accessibility
+
+### Code Documentation
+Include comprehensive comments explaining:
+- Layout structure and component hierarchy
+- Spacing rules and grid system
+- Typography scale usage
+- Color variable definitions
+- Interaction patterns and state management
+- CSS organization and naming conventions
+
+## 5. Startup Script (start.bat)
+
+Create a Windows batch file that:
+1. Checks if node_modules exists, runs `npm install` if needed
+2. Sets PORT environment variable to 3001
+3. Runs `npm start`
+4. Automatically opens http://localhost:3001 in the default browser
+5. Includes error handling for missing Node.js/npm
+6. Displays clear status messages during startup
+
+Example structure:
+```batch
+@echo off
+echo Starting Knowledge Sharing Forum...
+
+if not exist "node_modules" (
+    echo Installing dependencies...
+    call npm install
+)
+
+echo Starting development server on port 3001...
+set PORT=3001
+start http://localhost:3001
+npm start
+```
+
+## 6. Documentation (README.md)
+
+Create comprehensive documentation including:
+
+### Project Overview
+- Real-world use case description
+- Target audience and purpose
+- Technology stack (React 18, TypeScript, CSS)
+
+### Feature List
+Detailed explanation of each feature with:
+- User flow description
+- Implementation approach
+- Key components involved
+- Technical decisions made
+
+### Running the Application
+1. Prerequisites (Node.js 16+, npm 8+)
+2. Installation steps
+3. How to run start.bat
+4. Expected output and URL
+5. Troubleshooting common issues
+
+### Project Structure
+- Folder organization explanation
+- Component responsibilities
+- Data flow architecture
+- State management approach
+
+### Design System
+- Color palette reference
+- Typography scale
+- Spacing system
+- Component patterns
+
+## 7. Technical Implementation Details
+
+### TypeScript Types
+Define comprehensive interfaces for:
+- Discussion: id, title, description, author, category, tags, upvotes, replies, createdAt, updatedAt
+- Comment: id, discussionId, parentId, author, content, createdAt
+- User: id, name, avatar
+- Category: id, name, color
+- SortOption: "newest" | "active" | "upvoted"
+
+### State Management
+Use React hooks (useState, useEffect, useCallback) for:
+- Discussions list
+- Active filters and sort order
+- Modal open/close state
+- Form data and validation
+- Comment threads
+
+### Mock Data
+Provide realistic sample data with:
+- At least 10 discussions across different categories
+- Multiple comments with nested replies
+- Various engagement levels
+- Different authors and timestamps
+
+### Utility Functions
+Implement helpers for:
+- Date formatting (relative time: "2 hours ago")
+- Text truncation for previews
+- Sort and filter logic
+- ID generation
+- Validation functions
+
+### Component Architecture
+- Use functional components with hooks
+- Prop-types or TypeScript interfaces for all props
+- Separate container and presentational components
+- Reusable Modal and ConfirmDialog components
+- CSS modules or scoped styles per component
+
+# Output Specification
+
+Generate all required files with complete, production-ready code:
+
+1. **package.json** - Include all dependencies (react, react-dom, typescript, @types/react, etc.)
+2. **tsconfig.json** - Standard React TypeScript configuration
+3. **public/index.html** - HTML template with Inter font loaded
+4. **All TypeScript files** - Complete implementations with no placeholders or TODOs
+5. **All CSS files** - Complete styling with documentation comments
+6. **start.bat** - Fully functional Windows startup script
+7. **README.md** - Comprehensive documentation
+
+# Constraints & Preferences
+
+## Code Quality
+- Clean, readable code with descriptive variable names
+- Comprehensive comments explaining complex logic
+- Consistent formatting and indentation (2 spaces)
+- No unused imports or variables
+- Proper error handling
+
+## Performance
+- Optimize re-renders with React.memo where appropriate
+- Use useCallback for event handlers
+- Implement efficient filter/sort algorithms
+- Lazy load components if beneficial
+
+## Accessibility
+- Semantic HTML elements
+- ARIA labels for interactive elements
+- Keyboard navigation support
+- Focus management in modals
+- Color contrast meeting WCAG AA standards
+
+## Browser Compatibility
+- Support modern evergreen browsers
+- Use standard ES6+ features
+- No experimental CSS features without fallbacks
+
+## File Organization
+- One component per file
+- Colocate CSS with components
+- Clear folder structure
+- Logical file naming
+
+# Critical Requirements
+
+1. **Port 3001**: The application MUST run on port 3001, not port 3000
+2. **No Errors**: The application must compile and run without any errors
+3. **Complete Implementation**: All 5 features must be fully functional, not stubbed
+4. **Working start.bat**: One-click startup must work correctly on Windows
+5. **Immediate Functionality**: No additional configuration or setup should be required
+6. **Visual Polish**: UI must be clean, professional, and match design specifications exactly
+
+# Verification Steps
+
+Before considering the task complete, verify:
+1. All files are created and contain complete code
+2. start.bat successfully starts the application on port 3001
+3. Browser automatically opens to http://localhost:3001
+4. All 5 features are implemented and functional
+5. No console errors or warnings
+6. UI matches design specifications
+7. README.md provides clear instructions
+8. Code includes comprehensive comments
+
+# Final Instruction
+
+Generate the complete Knowledge Sharing Community Forum application immediately in a single response. Create all files with full implementations. Ensure the application runs successfully on port 3001 without any errors or additional user intervention required.

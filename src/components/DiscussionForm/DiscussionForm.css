@@ -1,0 +1,340 @@
+/**
+ * ============================================================================
+ * DISCUSSION FORM STYLES
+ * ============================================================================
+ * 
+ * Styling for the discussion creation/editing form.
+ * 
+ * Design Principles:
+ * - Clear field labels and helpful hints
+ * - Consistent input styling
+ * - Visible focus states for accessibility
+ * - Error states with clear messaging
+ * 
+ * Spacing:
+ * - Field gaps: 20px
+ * - Label to input gap: 8px
+ * - Internal padding: 12px-16px
+ */
+
+.discussion-form {
+  /* Form container */
+  background: #FFFFFF;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+/* ============================================================================
+   Form Header
+   ============================================================================ */
+
+.discussion-form-header {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.discussion-form-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0 0 8px 0;
+}
+
+.discussion-form-subtitle {
+  font-size: 14px;
+  color: #6B7280;
+  margin: 0;
+}
+
+/* ============================================================================
+   Form Fields
+   ============================================================================ */
+
+.discussion-form-field {
+  margin-bottom: 20px;
+}
+
+.discussion-form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.discussion-form-label .required {
+  color: #DC2626;
+}
+
+.discussion-form-label .optional {
+  font-weight: 400;
+  color: #9CA3AF;
+}
+
+/* Text input styling */
+.discussion-form-input {
+  width: 100%;
+  padding: 12px 14px;
+  
+  font-size: 15px;
+  color: #1F2937;
+  
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.discussion-form-input:hover {
+  border-color: #9CA3AF;
+}
+
+.discussion-form-input:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.discussion-form-input::placeholder {
+  color: #9CA3AF;
+}
+
+.discussion-form-input.has-error {
+  border-color: #DC2626;
+}
+
+.discussion-form-input.has-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* Select dropdown styling */
+.discussion-form-select {
+  width: 100%;
+  padding: 12px 14px;
+  
+  font-size: 15px;
+  color: #1F2937;
+  
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  /* Custom dropdown arrow */
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M3 4.5L6 7.5L9 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.discussion-form-select:hover {
+  border-color: #9CA3AF;
+}
+
+.discussion-form-select:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Textarea styling */
+.discussion-form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  
+  font-size: 15px;
+  font-family: inherit;
+  color: #1F2937;
+  line-height: 1.6;
+  
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  
+  resize: vertical;
+  min-height: 150px;
+  
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.discussion-form-textarea:hover {
+  border-color: #9CA3AF;
+}
+
+.discussion-form-textarea:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.discussion-form-textarea::placeholder {
+  color: #9CA3AF;
+}
+
+.discussion-form-textarea.has-error {
+  border-color: #DC2626;
+}
+
+/* Field footer (error/char count) */
+.discussion-form-field-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.discussion-form-char-count {
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.discussion-form-error {
+  font-size: 13px;
+  color: #DC2626;
+}
+
+.discussion-form-hint {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin: 8px 0 0 0;
+}
+
+/* ============================================================================
+   Tags Input
+   ============================================================================ */
+
+.discussion-form-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  
+  min-height: 44px;
+  
+  transition: all 0.2s ease;
+}
+
+.discussion-form-tags-container:focus-within {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.discussion-form-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  
+  font-size: 13px;
+  color: #3B82F6;
+  background: #EFF6FF;
+  
+  padding: 4px 8px 4px 10px;
+  border-radius: 6px;
+}
+
+.discussion-form-tag-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  
+  font-size: 14px;
+  color: #6B7280;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discussion-form-tag-remove:hover {
+  color: #DC2626;
+  background: #FEE2E2;
+}
+
+.discussion-form-tag-input-wrapper {
+  flex: 1;
+  min-width: 100px;
+}
+
+.discussion-form-tag-input {
+  width: 100%;
+  padding: 4px 0;
+  
+  font-size: 14px;
+  color: #1F2937;
+  
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.discussion-form-tag-input::placeholder {
+  color: #9CA3AF;
+}
+
+/* ============================================================================
+   Form Actions
+   ============================================================================ */
+
+.discussion-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.discussion-form-btn {
+  padding: 10px 20px;
+  
+  font-size: 14px;
+  font-weight: 500;
+  
+  border-radius: 8px;
+  border: none;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discussion-form-btn-cancel {
+  color: #6B7280;
+  background: #F3F4F6;
+}
+
+.discussion-form-btn-cancel:hover {
+  color: #374151;
+  background: #E5E7EB;
+}
+
+.discussion-form-btn-submit {
+  color: white;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+}
+
+.discussion-form-btn-submit:hover {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.discussion-form-btn-submit:active {
+  transform: translateY(0);
+}

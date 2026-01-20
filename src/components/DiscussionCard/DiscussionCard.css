@@ -1,0 +1,316 @@
+/**
+ * ============================================================================
+ * DISCUSSION CARD STYLES
+ * ============================================================================
+ * 
+ * Styling for individual discussion cards in the feed.
+ * 
+ * Design Principles:
+ * - Clean card design with subtle hover effects
+ * - Clear visual hierarchy: title > excerpt > metadata
+ * - Consistent spacing using 8px grid system
+ * - Accessible color contrasts
+ * 
+ * Spacing Rules (8px grid):
+ * - Card padding: 20px (2.5 × 8px for comfortable content area)
+ * - Section gaps: 12px-16px
+ * - Inline gaps: 8px
+ */
+
+.discussion-card {
+  /* Card container */
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 20px;
+  
+  /* Interactive cursor */
+  cursor: pointer;
+  
+  /* Smooth transitions for hover state */
+  transition: all 0.2s ease;
+}
+
+.discussion-card:hover {
+  /* Subtle elevation on hover */
+  border-color: #D1D5DB;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.discussion-card:focus {
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Card Header
+   ============================================================================ */
+
+.discussion-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.discussion-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Author section */
+.discussion-card-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discussion-card-avatar {
+  /* Small avatar circle */
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  color: white;
+  
+  /* Center initial */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Typography: 12px, semibold */
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.discussion-card-author-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.discussion-card-dot {
+  color: #D1D5DB;
+  font-size: 12px;
+}
+
+.discussion-card-time {
+  font-size: 13px;
+  color: #6B7280;
+}
+
+/* Badges section */
+.discussion-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.discussion-card-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.discussion-card-badge-popular {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.discussion-card-badge-active {
+  background: #DBEAFE;
+  color: #2563EB;
+}
+
+.discussion-card-category {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* ============================================================================
+   Card Body
+   ============================================================================ */
+
+.discussion-card-body {
+  margin-bottom: 12px;
+}
+
+.discussion-card-title {
+  /* Typography: 18px, semibold - most prominent element */
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+  line-height: 1.4;
+  margin: 0 0 8px 0;
+  
+  /* Limit to 2 lines with ellipsis */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.discussion-card-excerpt {
+  /* Typography: 14px, regular - secondary content */
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.6;
+  margin: 0;
+  
+  /* Limit to 2 lines with ellipsis */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   Tags
+   ============================================================================ */
+
+.discussion-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.discussion-card-tag {
+  font-size: 12px;
+  color: #6B7280;
+  background: #F3F4F6;
+  padding: 4px 8px;
+  border-radius: 4px;
+  
+  /* Subtle hover effect */
+  transition: background-color 0.2s ease;
+}
+
+.discussion-card-tag:hover {
+  background: #E5E7EB;
+}
+
+.discussion-card-tag-more {
+  font-size: 12px;
+  color: #9CA3AF;
+  padding: 4px 8px;
+}
+
+/* ============================================================================
+   Card Footer
+   ============================================================================ */
+
+.discussion-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #F3F4F6;
+}
+
+/* Engagement stats */
+.discussion-card-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.discussion-card-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6B7280;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+}
+
+.discussion-card-stat svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Upvote button styling */
+.discussion-card-upvote {
+  cursor: pointer;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.discussion-card-upvote:hover {
+  background: #F3F4F6;
+  color: #3B82F6;
+}
+
+.discussion-card-upvote.is-upvoted {
+  color: #3B82F6;
+}
+
+.discussion-card-upvote.is-upvoted svg {
+  fill: #3B82F6;
+}
+
+/* Activity timestamp - hide on smaller screens */
+.discussion-card-activity {
+  @media (max-width: 480px) {
+    display: none;
+  }
+}
+
+/* Owner action buttons */
+.discussion-card-actions {
+  display: flex;
+  gap: 8px;
+  
+  /* Initially hidden, show on card hover */
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.discussion-card:hover .discussion-card-actions {
+  opacity: 1;
+}
+
+.discussion-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: #F3F4F6;
+  color: #6B7280;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discussion-card-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.discussion-card-action-edit:hover {
+  background: #DBEAFE;
+  color: #3B82F6;
+}
+
+.discussion-card-action-delete:hover {
+  background: #FEE2E2;
+  color: #DC2626;
+}

@@ -1,0 +1,225 @@
+/**
+ * ============================================================================
+ * HEADER COMPONENT STYLES
+ * ============================================================================
+ * 
+ * Styling for the forum header component.
+ * 
+ * Color Choices:
+ * - Background: White (#FFFFFF) for clean, minimal look
+ * - Border: Light gray (#E5E7EB) for subtle separation
+ * - Text: Dark gray (#1F2937) for excellent readability
+ * - Accent: Blue (#3B82F6) for primary actions
+ * 
+ * Typography Scale:
+ * - Title: 20px / 600 weight - prominent but not overwhelming
+ * - Subtitle: 12px / 400 weight - secondary information
+ * - Button text: 14px / 500 weight - clear call to action
+ */
+
+.header {
+  /* Fixed positioning would be used in a full app */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  
+  /* Background and border */
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  
+  /* Subtle shadow for depth - creates visual separation from content */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+  /* Constrain width on large screens for readability */
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  /* Flexbox for horizontal layout */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  /* Padding: 16px vertical, 24px horizontal */
+  padding: 16px 24px;
+}
+
+/* ============================================================================
+   Brand Section
+   ============================================================================ */
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo {
+  /* Circle background for logo icon */
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
+  
+  /* Center the icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Icon color */
+  color: white;
+}
+
+.header-logo-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.header-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  /* Typography: 20px, semibold, tight line height */
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1F2937;
+  margin: 0;
+}
+
+.header-subtitle {
+  /* Typography: 12px, regular, muted color */
+  font-size: 12px;
+  font-weight: 400;
+  color: #6B7280;
+  margin-top: 2px;
+}
+
+/* ============================================================================
+   Actions Section
+   ============================================================================ */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Search placeholder */
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  /* Subtle background and border */
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 8px 16px;
+  
+  /* Cursor indicates interactivity */
+  cursor: pointer;
+  
+  /* Transition for hover effect */
+  transition: all 0.2s ease;
+}
+
+.header-search:hover {
+  background-color: #F3F4F6;
+  border-color: #D1D5DB;
+}
+
+.header-search-icon {
+  width: 18px;
+  height: 18px;
+  color: #9CA3AF;
+}
+
+.header-search-text {
+  font-size: 14px;
+  color: #9CA3AF;
+  
+  /* Hide on smaller screens */
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+/* Create discussion button */
+.header-create-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  /* Primary button styling */
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  
+  /* Typography */
+  font-size: 14px;
+  font-weight: 500;
+  
+  /* Interactive states */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.header-create-btn:hover {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.header-create-btn:active {
+  transform: translateY(0);
+}
+
+.header-create-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.header-create-text {
+  /* Hide text on smaller screens, keep icon visible */
+  @media (max-width: 480px) {
+    display: none;
+  }
+}
+
+/* User avatar */
+.header-user {
+  display: flex;
+  align-items: center;
+}
+
+.header-avatar {
+  /* Circle avatar with initial */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  color: white;
+  
+  /* Center the initial */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Typography */
+  font-size: 14px;
+  font-weight: 600;
+  
+  /* Interactive */
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.header-avatar:hover {
+  transform: scale(1.05);
+}
