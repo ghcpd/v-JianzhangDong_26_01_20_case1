@@ -1,0 +1,285 @@
+/**
+ * ============================================================================
+ * COMMENT THREAD STYLES
+ * ============================================================================
+ * 
+ * Styling for comment threads with nested replies.
+ * 
+ * Visual Hierarchy:
+ * - Nested comments have progressive left indentation
+ * - Connecting lines show reply relationships
+ * - Smaller avatars for more compact display
+ */
+
+.comment-thread {
+  position: relative;
+  margin-top: 16px;
+}
+
+.comment-thread:first-child {
+  margin-top: 0;
+}
+
+/* Visual connector line for nested comments */
+.comment-thread-connector {
+  position: absolute;
+  left: -12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #E5E7EB;
+  border-radius: 1px;
+}
+
+/* ============================================================================
+   Comment Item
+   ============================================================================ */
+
+.comment-item {
+  background: #F9FAFB;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.comment-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  color: white;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.comment-author {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.comment-time {
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.comment-collapse {
+  padding: 4px 8px;
+  
+  font-size: 12px;
+  color: #6B7280;
+  
+  background: #E5E7EB;
+  border: none;
+  border-radius: 4px;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.comment-collapse:hover {
+  background: #D1D5DB;
+}
+
+/* Comment body */
+.comment-body {
+  margin-bottom: 10px;
+}
+
+.comment-content {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* Comment footer/actions */
+.comment-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.comment-action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  
+  padding: 4px 8px;
+  margin: -4px -8px;
+  
+  font-size: 12px;
+  color: #6B7280;
+  
+  background: none;
+  border: none;
+  border-radius: 4px;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.comment-action svg {
+  width: 14px;
+  height: 14px;
+}
+
+.comment-action:hover {
+  background: #E5E7EB;
+}
+
+.comment-upvote:hover {
+  color: #3B82F6;
+}
+
+.comment-upvote.is-upvoted {
+  color: #3B82F6;
+}
+
+.comment-upvote.is-upvoted svg {
+  fill: #3B82F6;
+}
+
+.comment-reply-btn:hover {
+  color: #3B82F6;
+}
+
+/* ============================================================================
+   Reply Form
+   ============================================================================ */
+
+.comment-reply-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.comment-reply-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  color: white;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.comment-reply-input-wrapper {
+  flex: 1;
+}
+
+.comment-reply-input {
+  width: 100%;
+  padding: 10px 12px;
+  
+  font-size: 13px;
+  font-family: inherit;
+  color: #1F2937;
+  line-height: 1.5;
+  
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  
+  resize: none;
+  
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.comment-reply-input:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.comment-reply-input::placeholder {
+  color: #9CA3AF;
+}
+
+.comment-reply-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comment-reply-cancel {
+  padding: 6px 12px;
+  
+  font-size: 12px;
+  font-weight: 500;
+  color: #6B7280;
+  
+  background: none;
+  border: none;
+  border-radius: 4px;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.comment-reply-cancel:hover {
+  color: #374151;
+  background: #E5E7EB;
+}
+
+.comment-reply-submit {
+  padding: 6px 14px;
+  
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  
+  background: #3B82F6;
+  border: none;
+  border-radius: 4px;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.comment-reply-submit:hover:not(:disabled) {
+  background: #2563EB;
+}
+
+.comment-reply-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   Nested Replies Container
+   ============================================================================ */
+
+.comment-replies {
+  margin-top: 0;
+}

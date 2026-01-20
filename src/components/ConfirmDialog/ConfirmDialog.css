@@ -1,0 +1,104 @@
+/**
+ * ============================================================================
+ * CONFIRM DIALOG STYLES
+ * ============================================================================
+ * 
+ * Styling for the confirmation dialog component.
+ */
+
+.confirm-dialog {
+  padding: 24px;
+  text-align: center;
+}
+
+/* Icon container */
+.confirm-dialog-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  margin: 0 auto 16px;
+}
+
+.confirm-dialog-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.confirm-dialog-icon.destructive {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.confirm-dialog-icon.info {
+  background: #DBEAFE;
+  color: #3B82F6;
+}
+
+/* Title */
+.confirm-dialog-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0 0 8px 0;
+}
+
+/* Message */
+.confirm-dialog-message {
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+}
+
+/* Actions */
+.confirm-dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.confirm-dialog-btn {
+  flex: 1;
+  padding: 10px 20px;
+  
+  font-size: 14px;
+  font-weight: 500;
+  
+  border: none;
+  border-radius: 8px;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-dialog-cancel {
+  color: #6B7280;
+  background: #F3F4F6;
+}
+
+.confirm-dialog-cancel:hover {
+  color: #374151;
+  background: #E5E7EB;
+}
+
+.confirm-dialog-confirm {
+  color: white;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+}
+
+.confirm-dialog-confirm:hover {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+}
+
+.confirm-dialog-confirm.destructive {
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+}
+
+.confirm-dialog-confirm.destructive:hover {
+  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
+}

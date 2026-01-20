@@ -1,0 +1,283 @@
+/**
+ * ============================================================================
+ * GLOBAL APPLICATION STYLES
+ * ============================================================================
+ * 
+ * This file contains the global styles and CSS variables for the
+ * Knowledge Sharing Community Forum application.
+ * 
+ * ============================================================================
+ * DESIGN SYSTEM DOCUMENTATION
+ * ============================================================================
+ * 
+ * COLOR PALETTE
+ * -------------
+ * The color scheme follows a light, minimal approach prioritizing readability:
+ * 
+ * Background Colors:
+ * - Primary Background: #F9FAFB (light gray, almost white)
+ * - Card/Surface Background: #FFFFFF (pure white)
+ * - Subtle Background: #F3F4F6 (light gray for hover states)
+ * 
+ * Text Colors:
+ * - Primary Text: #1F2937 (dark gray, high contrast)
+ * - Secondary Text: #374151 (medium-dark gray)
+ * - Muted Text: #6B7280 (medium gray)
+ * - Placeholder: #9CA3AF (light gray)
+ * 
+ * Accent Colors:
+ * - Primary Accent: #3B82F6 (blue, for interactive elements)
+ * - Success: #10B981 (green)
+ * - Warning: #F59E0B (amber)
+ * - Danger: #DC2626 (red)
+ * 
+ * Border Colors:
+ * - Default: #E5E7EB (light gray)
+ * - Hover: #D1D5DB (slightly darker)
+ * - Focus: #3B82F6 (primary accent)
+ * 
+ * TYPOGRAPHY SCALE
+ * ----------------
+ * Using Inter font for clean, modern readability.
+ * Scale follows a modular approach (base: 16px):
+ * 
+ * - xs: 12px - Metadata, timestamps, badges
+ * - sm: 13px - Secondary information, hints
+ * - base: 14px - Body text, form inputs
+ * - md: 15px - Slightly emphasized body text
+ * - lg: 16px - Default body, primary content
+ * - xl: 18px - Card titles, section headings
+ * - 2xl: 20px - Page section titles
+ * - 3xl: 22px - Modal/form titles
+ * - 4xl: 28px - Page titles, discussion titles
+ * 
+ * Font Weights:
+ * - Regular: 400 - Body text
+ * - Medium: 500 - Labels, buttons, links
+ * - Semibold: 600 - Headings, emphasis
+ * - Bold: 700 - Page titles
+ * 
+ * Line Heights:
+ * - Tight: 1.2-1.3 - Headings
+ * - Normal: 1.5 - UI elements
+ * - Relaxed: 1.6-1.7 - Long-form content
+ * 
+ * SPACING SYSTEM
+ * --------------
+ * Based on 8px grid for consistent rhythm:
+ * 
+ * - 4px: Micro spacing (within elements)
+ * - 8px: Small gap (inline elements)
+ * - 12px: Medium-small gap
+ * - 16px: Standard gap (between elements)
+ * - 20px: Medium-large gap
+ * - 24px: Section spacing
+ * - 32px: Large section gaps
+ * - 48px: Extra large spacing
+ * 
+ * Padding Guidelines:
+ * - Buttons: 8-12px vertical, 14-20px horizontal
+ * - Cards: 20-28px
+ * - Form inputs: 10-14px
+ * - Containers: 24px horizontal
+ * 
+ * BORDER RADIUS
+ * -------------
+ * - Small: 4px (tags, small badges)
+ * - Medium: 6-8px (buttons, inputs)
+ * - Large: 10-12px (cards, panels)
+ * - Full: 50% (avatars, circular elements)
+ * 
+ * SHADOWS
+ * -------
+ * - Subtle: 0 1px 3px rgba(0,0,0,0.05) - Header separation
+ * - Card hover: 0 4px 12px rgba(0,0,0,0.05) - Elevated cards
+ * - Modal: 0 20px 60px rgba(0,0,0,0.2) - Overlays
+ * - Focus ring: 0 0 0 3px rgba(59,130,246,0.1) - Focus states
+ * 
+ * INTERACTION PATTERNS
+ * --------------------
+ * - Hover: Slight color shift, subtle elevation for cards
+ * - Focus: Blue ring around element (3px)
+ * - Active/Pressed: Slight scale reduction or color darken
+ * - Disabled: 50% opacity, no cursor pointer
+ * - Loading: Pulsing animation or skeleton
+ * 
+ * Transitions:
+ * - Default duration: 0.2s
+ * - Timing function: ease
+ * - Properties: all (or specific like background-color, transform)
+ */
+
+/* ============================================================================
+   CSS RESET & BASE STYLES
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* Smooth scrolling for anchor links */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Typography */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1F2937;
+  
+  /* Background */
+  background-color: #F9FAFB;
+  
+  /* Text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: #3B82F6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================================
+   MAIN APPLICATION LAYOUT
+   ============================================================================ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding: 24px;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ============================================================================
+   DISCUSSION FEED
+   ============================================================================ */
+
+.discussion-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Empty state */
+.discussion-feed-empty {
+  text-align: center;
+  padding: 60px 24px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+}
+
+.discussion-feed-empty svg {
+  width: 64px;
+  height: 64px;
+  color: #D1D5DB;
+  margin: 0 auto 16px;
+}
+
+.discussion-feed-empty h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 8px;
+}
+
+.discussion-feed-empty p {
+  font-size: 14px;
+  color: #6B7280;
+  margin-bottom: 20px;
+}
+
+.discussion-feed-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  
+  padding: 10px 20px;
+  
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  border: none;
+  border-radius: 8px;
+  
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discussion-feed-empty-btn:hover {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+/* Screen reader only (accessibility) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding: 12px;
+  }
+}
