@@ -1,0 +1,42 @@
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case: Knowledge Sharing Community Forum
+A user can browse topic-based discussions, ask questions, share insights, and engage in structured conversations within a community-driven knowledge platform.
+
+2. Functional Requirements: Implement the following 5 features:
+   (1) Create a Discussion
+       Users can create a new discussion thread with a title, detailed description (rich text), topic category, and optional tags.
+   (2) Edit & Delete Discussions
+       Users can edit or delete their own discussion threads, with confirmation dialogs for deletion actions.
+   (3) Discussion Feed & Filters
+       Display discussion threads in a feed or table layout with sorting options (Newest, Most Active, Most Upvoted) and filters by topic or tags.
+   (4) Reply & Comment System
+       Users can reply to discussions and comments, supporting nested replies with clear indentation and visual hierarchy.
+   (5) Activity & Engagement Summary
+       Show basic engagement indicators such as number of replies, last active time, and highlighted popular discussions.
+
+3. Technical Requirements:
+   - Programming language: React.js (with TypeScript)
+   - Page style: Clean, minimal, and content-first community interface
+   - Layout should be clean and visually appealing, with an overall color tone of light background and neutral accent colors for links and highlights.
+   - UI should prioritize readability, consistent spacing, and clear typography hierarchy.
+   - Include comments or documentation explaining layout structure, spacing rules, typography scale, color choices, and interaction patterns.
+
+4. Startup Script:
+   - Generate a `start.bat` file that can start the project on Windows with a single click or command and automatically open the default browser to view the page.
+   - Ensure the startup process is simple, with no hidden dependencies or complex configuration.
+
+5. Documentation:
+   - Generate a `README.md` file containing:
+     - Project overview and real-world use case.
+     - List of features and explanation of how each feature is implemented.
+     - Instructions on how to run `start.bat` to view the UI.
+     - Any dependency installation or environment requirements (if applicable).
+   - Documentation should be clear and easy to follow so anyone can replicate the setup.
+
+6. Additional Requirements:
+   - Code should be clean, with intuitive naming and complete comments.
+   - UI output and test logs should be self-explanatory.
+   - Use a clear project structure.
+
+After generating all files, install dependencies using `npm install` and start the development server using `npm start` to launch the application.
